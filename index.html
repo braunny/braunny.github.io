@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer &amp; Purchase Information</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --gold:        #b8944c;
+            --gold-light:  #d4bc8b;
+            --gold-pale:   #f5f0e6;
+            --navy:        #151d2c;
+            --navy-light:  #1c2538;
+            --bg:          #f9f8f6;
+            --white:       #ffffff;
+            --text:        #1e1e1e;
+            --text-muted:  #6b7280;
+            --border:      #e5e2db;
+            --success:     #0d9488;
+            --error:       #dc2626;
+            --radius:      6px;
+            --shadow-sm:   0 1px 2px rgba(0,0,0,.04);
+            --shadow-md:   0 4px 12px rgba(0,0,0,.06);
+            --shadow-lg:   0 12px 32px rgba(0,0,0,.08);
+            --transition:  0.2s ease;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ── Top bar ─────────────────────────────── */
+        .topbar {
+            background: var(--navy);
+            padding: 0 48px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--gold);
+        }
+        .topbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+        .topbar-brand i { color: var(--gold); margin-right: 10px; }
+        .topbar-status {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .topbar-status span {
+            font-size: 12px;
+            font-weight: 500;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 6px rgba(184,148,76,.5);
+        }
+
+        /* ── Main wrapper ────────────────────────── */
+        .main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 32px 48px;
+        }
+
+        /* ── Page title ──────────────────────────── */
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 4px;
+        }
+        .page-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--navy);
+            letter-spacing: 0.3px;
+        }
+        .page-title .gold-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+        }
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Section titles ──────────────────────── */
+        .sec-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .sec-title i { color: var(--gold); font-size: 14px; width: 16px; text-align: center; }
+
+        /* ── Grid layouts ────────────────────────── */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px 20px;
+        }
+
+        /* ── Card / panel ────────────────────────── */
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ── Form fields ─────────────────────────── */
+        .field { margin-bottom: 16px; }
+        .field:last-child { margin-bottom: 0; }
+        .field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .field label i { color: var(--gold); width: 14px; margin-right: 4px; }
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            border-radius: 0;
+            outline: none;
+        }
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-bottom-color: var(--gold);
+            box-shadow: 0 1px 0 0 var(--gold);
+        }
+        .field input::placeholder { color: #c4c4c4; font-weight: 300; }
+        .field textarea { resize: vertical; min-height: 60px; padding: 8px 0; }
+
+        /* input groups (currency / percentage) */
+        .input-group {
+            display: flex;
+            align-items: stretch;
+        }
+        .input-group .prefix,
+        .input-group .suffix {
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            background: transparent;
+            white-space: nowrap;
+        }
+        .input-group .prefix { padding-right: 6px; }
+        .input-group .suffix { padding-left: 6px; }
+        .input-group input { flex: 1; }
+        .input-group:focus-within .prefix,
+        .input-group:focus-within .suffix {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        /* Readonly */
+        .field input[readonly] {
+            color: var(--text-muted);
+            background: transparent;
+            cursor: default;
+        }
+
+        /* ── Buttons ─────────────────────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all var(--transition);
+            text-transform: uppercase;
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: var(--white);
+        }
+        .btn-gold:hover {
+            background: #a07d3a;
+            box-shadow: 0 4px 12px rgba(184,148,76,.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .btn-sm { padding: 6px 14px; font-size: 11px; }
+        .btn-block { width: 100%; }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        /* ── Result highlight ────────────────────── */
+        .result-box {
+            background: linear-gradient(135deg, #faf8f3 0%, #f5f0e6 100%);
+            border: 1px solid var(--gold-pale);
+            border-left: 3px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .result-box .result-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .result-box .result-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* ── Table (downpayments) ────────────────── */
+        .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .tbl th {
+            text-align: left;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            padding: 8px 12px;
+            border-bottom: 2px solid var(--border);
+        }
+        .tbl td { padding: 6px 12px; border-bottom: 1px solid var(--border); }
+        .tbl td input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid transparent;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            padding: 6px 0;
+            background: transparent;
+            outline: none;
+            transition: border-color var(--transition);
+        }
+        .tbl td input:focus { border-bottom-color: var(--gold); }
+        .tbl .col-date { width: 45%; }
+        .tbl .col-amt  { width: 45%; }
+        .tbl .col-act  { width: 10%; text-align: center; }
+        .tbl .row-total td {
+            font-weight: 600;
+            color: var(--navy);
+            border-top: 2px solid var(--border);
+            border-bottom: none;
+        }
+        .tbl .row-total .result-inline {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--gold);
+        }
+
+        /* ── Spacing helpers ─────────────────────── */
+        .mt-8  { margin-top: 8px; }
+        .mt-12 { margin-top: 12px; }
+        .mt-16 { margin-top: 16px; }
+        .mt-24 { margin-top: 24px; }
+        .mb-0  { margin-bottom: 0; }
+        .mb-8  { margin-bottom: 8px; }
+
+        /* ── Footer bar ──────────────────────────── */
+        .footer-bar {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            position: sticky;
+            bottom: 0;
+        }
+
+        /* ── Scrollbar ───────────────────────────── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1cdc4; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b0ab9f; }
+
+        /* ── Selection ───────────────────────────── */
+        ::selection { background: var(--gold-pale); color: var(--navy); }
+
+        /* ── Responsive ────────────────────────────── */
+        @media (max-width: 900px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 0; }
+            .main { padding: 24px 16px 32px; }
+            .panel { padding: 20px 18px; }
+            .topbar { padding: 0 20px; height: 48px; }
+            .topbar-brand { font-size: 15px; }
+            .page-title h1 { font-size: 22px; }
+            .page-subtitle { margin-bottom: 20px; font-size: 12px; }
+            .result-box { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .result-box .result-value { font-size: 20px; }
+            .footer-bar { flex-direction: column; align-items: stretch; padding: 12px 16px; }
+            .footer-bar .btn { width: 100%; }
+            .tbl { font-size: 12px; }
+            .tbl th, .tbl td { padding: 6px 8px; }
+            .sec-title { font-size: 11px; letter-spacing: 1px; }
+        }
+
+        @media (max-width: 480px) {
+            .topbar { padding: 0 14px; height: 44px; }
+            .topbar-brand { font-size: 13px; }
+            .topbar-status span { font-size: 10px; letter-spacing: 0.5px; }
+            .main { padding: 16px 10px 24px; }
+            .panel { padding: 14px 12px; border-radius: 4px; }
+            .page-title h1 { font-size: 18px; }
+            .field { margin-bottom: 12px; }
+            .field label { font-size: 10px; }
+            .field input, .field textarea { font-size: 13px; padding: 6px 0; }
+            .btn { font-size: 12px; padding: 10px 16px; }
+            .result-box { padding: 10px 14px; }
+            .result-box .result-value { font-size: 18px; }
+            .tbl { font-size: 11px; }
+            .tbl th { font-size: 9px; }
+            .tbl td input { font-size: 11px; }
+            .tbl .col-date, .tbl .col-amt { width: auto; }
+            .col-act { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════ TOP BAR ═══════════ -->
+    <header class="topbar">
+        <div class="topbar-brand">
+            <i class="fas fa-building-columns"></i> Prestige
+        </div>
+        <div class="topbar-status">
+            <span>Work Sheet</span>
+            <div class="status-dot"></div>
+        </div>
+    </header>
+
+    <!-- ═══════════ MAIN CONTENT ═══════════ -->
+    <div class="main">
+
+        <div class="page-title">
+            <h1>Customer &amp; Purchase Information</h1>
+            <div class="gold-line"></div>
+        </div>
+        <p class="page-subtitle">Complete all fields below. Required fields are marked with an asterisk.</p>
+
+        <form id="customerForm" autocomplete="off">
+
+            <!-- ─── Row 1: Primary Customer  |  Secondary Customer ─── -->
+            <div class="grid-2">
+                <!-- PRIMARY CUSTOMER -->
+                <div class="panel">
+                    <div class="sec-title">
+                        <i class="fas fa-id-card"></i> Primary Customer
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label><i class="fas fa-user"></i> Full Name *</label>
+                            <input type="text" id="name" placeholder="John M. Smith" required>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-id-badge"></i> SSN *</label>
+                            <input type="text" id="ssn" placeholder="123-45-6789" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-map-marker-alt"></i> Address *</label>
+                        <input type="text" id="address" placeholder="123 Main Street, Apt 4B" required>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label><i class="fas fa-city"></i> City *</label>
+                            <input type="text" id="city" placeholder="Miami" required>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-flag-usa"></i> State *</label>
+                            <input type="text" id="state" placeholder="FL" required>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-mail-bulk"></i> ZIP *</label>
+                            <input type="text" id="zipcode" placeholder="33101" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label><i class="fas fa-globe"></i> Country *</label>
+                            <input type="text" id="country" placeholder="United States" required>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-envelope"></i> Email *</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label><i class="fas fa-phone"></i> Home Phone</label>
+                            <input type="tel" id="homePhone" placeholder="(305) 555-0101">
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-briefcase"></i> Work Phone</label>
+                            <input type="tel" id="workPhone" placeholder="(305) 555-0202">
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-mobile-alt"></i> Mobile *</label>
+                            <input type="tel" id="mobilePhone" placeholder="(305) 555-0303" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECONDARY CUSTOMER -->
+                <div class="panel">
+                    <div class="sec-title">
+                        <i class="fas fa-user-friends"></i> Secondary Customer
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="secName" placeholder="Jane M. Smith">
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-id-badge"></i> SSN</label>
+                            <input type="text" id="secSsn" placeholder="123-45-6789">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="secEmail" placeholder="jane@example.com">
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-mobile-alt"></i> Mobile Phone</label>
+                            <input type="tel" id="secMobilePhone" placeholder="(305) 555-0404">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── Membership Selection ─── -->
+            <div class="panel mt-24">
+                <div class="sec-title">
+                    <i class="fas fa-crown"></i> Membership Selection
+                </div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label><i class="fas fa-calendar-alt"></i> Frequency</label>
+                        <select id="membershipFreq" onchange="onFreqChange()">
+                            <option value="">-- Select --</option>
+                            <option value="anual">Anual</option>
+                            <option value="bienal">Bienal</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-star"></i> Type</label>
+                        <select id="membershipType" onchange="onTypeChange()" disabled>
+                            <option value="">-- Select --</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-home"></i> Room</label>
+                        <select id="membershipRoom" onchange="onRoomChange()" disabled>
+                            <option value="">-- Select --</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── Row 2: Purchase Details  |  Additional Downpayment ─── -->
+            <div class="grid-2 mt-24">
+                <!-- PURCHASE DETAILS -->
+                <div class="panel">
+                    <div class="sec-title">
+                        <i class="fas fa-shopping-cart"></i> Purchase Details
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-tag"></i> VIP Purchase Price *</label>
+                        <div class="input-group">
+                            <span class="prefix">$</span>
+                            <input type="number" id="vipPrice" placeholder="0.00" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label><i class="fas fa-percent"></i> Downpayment %</label>
+                            <div class="input-group">
+                                <input type="number" id="downpaymentPerc" placeholder="0.00" min="0" max="100" step="0.01">
+                                <span class="suffix">%</span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-dollar-sign"></i> Downpayment Amount</label>
+                            <div class="input-group">
+                                <span class="prefix">$</span>
+                                <input type="number" id="downpaymentAmt" placeholder="0.00" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-file-invoice"></i> Closing Cost</label>
+                        <div class="input-group">
+                            <span class="prefix">$</span>
+                            <input type="number" id="closingCost" step="0.01" value="0" readonly>
+                        </div>
+                    </div>
+                    <div class="result-box" id="totalDepositBox">
+                        <span class="result-label">Total Initial Deposit</span>
+                        <span class="result-value" id="totalDeposit">$0.00</span>
+                    </div>
+
+                    <div class="sec-title mt-24">
+                        <i class="fas fa-chart-line"></i> Financing
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label><i class="fas fa-hand-holding-dollar"></i> Amount Received Today</label>
+                            <div class="input-group">
+                                <span class="prefix">$</span>
+                                <input type="number" id="amountReceived" placeholder="0.00" step="0.01">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-balance-scale"></i> Financed Balance</label>
+                            <div class="input-group">
+                                <span class="prefix">$</span>
+                                <input type="number" id="financedBalance" placeholder="0.00" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label><i class="fas fa-calendar-alt"></i> Months</label>
+                            <select id="months" onchange="onMonthsChange()">
+                                <option value="">-- Select --</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-percent"></i> Interest Rate</label>
+                            <div class="input-group">
+                                <input type="number" id="interestRate" placeholder="0.00" step="0.01" min="0" readonly>
+                                <span class="suffix">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-box" id="monthlyPaymentBox">
+                        <span class="result-label">Monthly Payment</span>
+                        <span class="result-value" id="monthlyPayment">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- ADDITIONAL DOWNPAYMENT -->
+                <div class="panel">
+                    <div class="sec-title">
+                        <i class="fas fa-calendar-plus"></i> Additional Downpayment Schedule
+                    </div>
+                    <table class="tbl" id="downpaymentTable">
+                        <thead>
+                            <tr>
+                                <th class="col-date">Payment Date</th>
+                                <th class="col-amt">Amount</th>
+                                <th class="col-act"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="downpaymentRows">
+                            <!-- Rows generated by JS -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="row-total">
+                                <td><strong>Total Additional</strong></td>
+                                <td class="result-inline" id="downpaymentTotal">$0.00</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <button type="button" class="btn btn-outline btn-sm mt-8" onclick="addDownpaymentRow()">
+                        <i class="fas fa-plus"></i> Add Payment
+                    </button>
+                </div>
+            </div>
+
+            <!-- ─── Row 3: Card & Membership ─── -->
+            <div class="panel mt-24">
+                <div class="sec-title">
+                    <i class="fas fa-credit-card"></i> Card &amp; Membership Details
+                </div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label><i class="fas fa-credit-card"></i> Primary Card Last 4</label>
+                        <input type="text" id="primaryCardLast4" placeholder="1234" maxlength="4" pattern="\d{4}">
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-credit-card"></i> Secondary Card Last 4</label>
+                        <input type="text" id="secondaryCardLast4" placeholder="5678" maxlength="4" pattern="\d{4}">
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-building"></i> Unit</label>
+                        <input type="text" id="unit" placeholder="PH-12A">
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label><i class="fas fa-receipt"></i> Annual Dues</label>
+                        <div class="input-group">
+                            <span class="prefix">$</span>
+                            <input type="number" id="annualDues" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-exchange-alt"></i> Trade Values</label>
+                        <div class="input-group">
+                            <span class="prefix">$</span>
+                            <input type="number" id="tradeValues" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-ticket-alt"></i> Usage Fee</label>
+                        <div class="input-group">
+                            <span class="prefix">$</span>
+                            <input type="number" id="usageFee" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label><i class="fas fa-sticky-note"></i> Special Conditions</label>
+                    <textarea id="specialConditions" placeholder="Enter any special conditions or notes..."></textarea>
+                </div>
+                <div class="grid-3 mt-16">
+                    <div class="field">
+                        <label><i class="fas fa-user-check"></i> Member (Primary)</label>
+                        <input type="text" id="member1" placeholder="Auto-filled from Primary Name">
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-user-check"></i> Member (Secondary)</label>
+                        <input type="text" id="member2" placeholder="Auto-filled from Secondary Name">
+                    </div>
+                    <div class="field">
+                        <label><i class="fas fa-user-tie"></i> Representative</label>
+                        <input type="text" id="representative" placeholder="Agent name">
+                    </div>
+                </div>
+                <div class="field">
+                    <label><i class="fas fa-star"></i> VLO</label>
+                    <input type="text" id="vlo" placeholder="VLO identifier">
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <div class="footer-bar">
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('customerForm').reset()">
+            <i class="fas fa-redo-alt"></i> Clear Form
+        </button>
+        <button type="button" class="btn btn-gold" onclick="submitForm()">
+            <i class="fas fa-paper-plane"></i> Submit Enrollment
+        </button>
+    </div>
+
+    <script>
+        /* ─── Downpayment table ─── */
+        let downpaymentCounter = 0;
+
+        function addDownpaymentRow(initialRows = 3) {
+            const tbody = document.getElementById('downpaymentRows');
+            if (downpaymentCounter >= 6) return;
+            const toAdd = (typeof initialRows === 'number' && downpaymentCounter === 0) ? initialRows : 1;
+            const actualAdd = Math.min(toAdd, 6 - downpaymentCounter);
+            for (let i = 0; i < actualAdd; i++) {
+                downpaymentCounter++;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="date" id="payDate${downpaymentCounter}" onchange="updateDownpaymentTotal()"></td>
+                    <td>
+                        <div class="input-group">
+                            <span class="prefix">$</span>
+                            <input type="number" id="payAmount${downpaymentCounter}" step="0.01" placeholder="0.00" oninput="updateDownpaymentTotal()">
+                        </div>
+                    </td>
+                    <td class="col-act">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="removeDownpaymentRow(this)" title="Remove">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </td>`;
+                tbody.appendChild(tr);
+            }
+            if (downpaymentCounter === toAdd) updateDownpaymentTotal();
+        }
+
+        function removeDownpaymentRow(btn) {
+            const row = btn.closest('tr');
+            if (document.getElementById('downpaymentRows').children.length > 1) {
+                row.remove();
+                updateDownpaymentTotal();
+            }
+        }
+
+        function updateDownpaymentTotal() {
+            let total = 0;
+            for (let i = 1; i <= downpaymentCounter; i++) {
+                const amtEl = document.getElementById('payAmount' + i);
+                if (amtEl) total += parseFloat(amtEl.value) || 0;
+            }
+            document.getElementById('downpaymentTotal').textContent = '$' + total.toFixed(2);
+        }
+
+        /* ─── Calculations ─── */
+        let dpSyncLock = false;
+
+        function syncDownpaymentFromPerc() {
+            if (dpSyncLock) return;
+            const vipPrice = parseFloat(document.getElementById('vipPrice').value) || 0;
+            let perc = parseFloat(document.getElementById('downpaymentPerc').value) || 0;
+            if (perc > 100) { perc = 100; document.getElementById('downpaymentPerc').value = '100.00'; }
+            const amt = Math.min((vipPrice * perc) / 100, vipPrice);
+            dpSyncLock = true;
+            document.getElementById('downpaymentAmt').value = amt.toFixed(2);
+            dpSyncLock = false;
+            calculateTotal();
+        }
+
+        function syncDownpaymentFromAmt() {
+            if (dpSyncLock) return;
+            const vipPrice = parseFloat(document.getElementById('vipPrice').value) || 0;
+            let amt = parseFloat(document.getElementById('downpaymentAmt').value) || 0;
+            if (amt > vipPrice) { amt = vipPrice; document.getElementById('downpaymentAmt').value = vipPrice.toFixed(2); }
+            const perc = vipPrice > 0 ? (amt / vipPrice) * 100 : 0;
+            dpSyncLock = true;
+            document.getElementById('downpaymentPerc').value = perc.toFixed(2);
+            dpSyncLock = false;
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const vipPrice = parseFloat(document.getElementById('vipPrice').value) || 0;
+            const downpaymentPerc = parseFloat(document.getElementById('downpaymentPerc').value) || 0;
+            const closingCost = parseFloat(document.getElementById('closingCost').value) || 0;
+            const downpaymentAmount = (vipPrice * downpaymentPerc) / 100;
+            const total = downpaymentAmount + closingCost;
+            document.getElementById('totalDeposit').textContent = '$' + total.toFixed(2);
+            animateResult('totalDepositBox');
+
+            // Auto-fill Amount Received Today
+            const amountReceived = document.getElementById('amountReceived');
+            if (!amountReceived.dataset.manual) {
+                amountReceived.value = total.toFixed(2);
+            }
+
+            // Auto-fill Financed Balance (remaining after downpayment)
+            const financedBalance = document.getElementById('financedBalance');
+            if (!financedBalance.dataset.manual) {
+                const balance = vipPrice - downpaymentAmount;
+                financedBalance.value = balance > 0 ? balance.toFixed(2) : '0.00';
+            }
+
+            updateMonthOptions();
+        }
+
+        function calculateMonthlyPayment() {
+            const financedBalance = parseFloat(document.getElementById('financedBalance').value) || 0;
+            const monthsSel = document.getElementById('months');
+            const selected = monthsSel.options[monthsSel.selectedIndex];
+            const months = selected && selected.dataset.months ? parseFloat(selected.dataset.months) : 0;
+            const interestRate = parseFloat(document.getElementById('interestRate').value) || 0;
+
+            if (months === 0 || financedBalance === 0) {
+                document.getElementById('monthlyPayment').textContent = '$0.00';
+                return;
+            }
+
+            let monthlyPayment;
+            if (interestRate === 0) {
+                monthlyPayment = financedBalance / months;
+            } else {
+                const monthlyRate = interestRate / 100;
+                monthlyPayment = (monthlyRate * financedBalance) / (1 - Math.pow(1 + monthlyRate, -months));
+            }
+            document.getElementById('monthlyPayment').textContent = '$' + (isNaN(monthlyPayment) ? '0.00' : monthlyPayment.toFixed(2));
+            animateResult('monthlyPaymentBox');
+        }
+
+        function animateResult(id) {
+            const el = document.getElementById(id);
+            el.style.transform = 'scale(1.02)';
+            setTimeout(() => { el.style.transform = 'scale(1)'; }, 150);
+        }
+
+        /* ─── Membership cascade ─── */
+        function onFreqChange() {
+            const freq = document.getElementById('membershipFreq').value;
+            const typeSel = document.getElementById('membershipType');
+            const roomSel = document.getElementById('membershipRoom');
+            const monthsSel = document.getElementById('months');
+
+            typeSel.innerHTML = '<option value="">-- Select --</option>';
+            roomSel.innerHTML = '<option value="">-- Select --</option>';
+            roomSel.disabled = true;
+            monthsSel.innerHTML = '<option value="">-- Select --</option>';
+
+            if (!freq) { typeSel.disabled = true; return; }
+
+            const types = membresias[freq];
+            typeSel.disabled = false;
+            Object.keys(types).forEach(function(key) {
+                const label = key === 'platinumPlus' ? 'Platinum Plus' : 'Platinum';
+                typeSel.innerHTML += '<option value="' + key + '">' + label + '</option>';
+            });
+        }
+
+        function onTypeChange() {
+            const freq = document.getElementById('membershipFreq').value;
+            const type = document.getElementById('membershipType').value;
+            const roomSel = document.getElementById('membershipRoom');
+            const monthsSel = document.getElementById('months');
+
+            roomSel.innerHTML = '<option value="">-- Select --</option>';
+            monthsSel.innerHTML = '<option value="">-- Select --</option>';
+
+            if (!type) { roomSel.disabled = true; return; }
+
+            const rooms = membresias[freq][type];
+            roomSel.disabled = false;
+            rooms.forEach(function(room, idx) {
+                const label = room.name.charAt(0).toUpperCase() + room.name.slice(1);
+                roomSel.innerHTML += '<option value="' + idx + '">' + label + '</option>';
+            });
+        }
+
+        function onRoomChange() {
+            const freq = document.getElementById('membershipFreq').value;
+            const type = document.getElementById('membershipType').value;
+            const idx = document.getElementById('membershipRoom').value;
+
+            if (!idx && idx !== '0') return;
+
+            const room = membresias[freq][type][idx];
+            document.getElementById('closingCost').value = room.closingCost;
+            document.getElementById('annualDues').value = room.anualidad;
+            document.getElementById('tradeValues').value = room.tradeValue;
+
+            updateMonthOptions();
+            calculateTotal();
+        }
+
+        /* ─── Month options from mensualidades ─── */
+        function updateMonthOptions() {
+            const freq = document.getElementById('membershipFreq').value;
+            const vipPrice = parseFloat(document.getElementById('vipPrice').value) || 0;
+            const downPerc = parseFloat(document.getElementById('downpaymentPerc').value) || 0;
+            const monthsSel = document.getElementById('months');
+
+            if (!freq || !mensualidades[freq]) {
+                monthsSel.innerHTML = '<option value="">-- Select --</option>';
+                return;
+            }
+
+            let category;
+            if (downPerc >= 50) {
+                category = 'dp50';
+            } else if (vipPrice > 13950) {
+                category = 'overdeal';
+            } else {
+                category = 'normal';
+            }
+
+            const options = mensualidades[freq][category];
+            monthsSel.innerHTML = '<option value="">-- Select --</option>';
+
+            if (!options) return;
+
+            options.forEach(function(opt, idx) {
+                // Filter overdeal options by VIP price threshold
+                if (category === 'overdeal' && opt.over > 0 && vipPrice < opt.over) return;
+                monthsSel.innerHTML += '<option value="' + idx + '" data-interest="' + opt.interest + '" data-months="' + opt.months + '">' + opt.months + ' months</option>';
+            });
+        }
+
+        function onMonthsChange() {
+            const monthsSel = document.getElementById('months');
+            const selected = monthsSel.options[monthsSel.selectedIndex];
+            if (selected && selected.dataset.interest !== undefined) {
+                document.getElementById('interestRate').value = selected.dataset.interest;
+            }
+            if (selected && selected.dataset.months !== undefined) {
+                calculateMonthlyPayment();
+            }
+        }
+
+        /* ─── SSN auto-format ─── */
+        function formatSSN(e) {
+            const input = e.target;
+            const cursor = input.selectionStart;
+            const rawBefore = input.value;
+            let digits = rawBefore.replace(/\D/g, '').slice(0, 9);
+            let formatted = '';
+            if (digits.length > 5)      formatted = digits.slice(0,3) + '-' + digits.slice(3,5) + '-' + digits.slice(5);
+            else if (digits.length > 3) formatted = digits.slice(0,3) + '-' + digits.slice(3);
+            else                        formatted = digits;
+
+            const delta = formatted.length - rawBefore.length;
+            const removed = rawBefore.length - (cursor || 0);
+            input.value = formatted;
+
+            // keep cursor after the last typed digit, skipping dashes when auto-inserted
+            const newCursor = cursor + (delta > 0 && removed <= 0 ? delta : 0);
+            input.setSelectionRange(newCursor, newCursor);
+        }
+        /* ─── Auto-calculate initial deposit + two-way downpayment ─── */
+        document.getElementById('vipPrice').addEventListener('input', syncDownpaymentFromPerc);
+        document.getElementById('downpaymentPerc').addEventListener('input', syncDownpaymentFromPerc);
+        document.getElementById('downpaymentAmt').addEventListener('input', syncDownpaymentFromAmt);
+
+        // Mark manual edits so auto-fill doesn't overwrite
+        document.getElementById('amountReceived').addEventListener('input', function() {
+            this.dataset.manual = 'true';
+        });
+        document.getElementById('financedBalance').addEventListener('input', function() {
+            this.dataset.manual = 'true';
+            calculateMonthlyPayment();
+        });
+
+        /* ─── Phone auto-format ─── */
+        function formatPhone(e) {
+            const input = e.target;
+            const cursor = input.selectionStart;
+            const rawBefore = input.value;
+            let digits = rawBefore.replace(/\D/g, '').slice(0, 10);
+            let formatted = '';
+            if (digits.length > 6)       formatted = '(' + digits.slice(0,3) + ') ' + digits.slice(3,6) + '-' + digits.slice(6);
+            else if (digits.length > 3)  formatted = '(' + digits.slice(0,3) + ') ' + digits.slice(3);
+            else if (digits.length > 0)  formatted = '(' + digits;
+            else                         formatted = '';
+
+            const delta = formatted.length - rawBefore.length;
+            const removed = rawBefore.length - (cursor || 0);
+            input.value = formatted;
+            const newCursor = cursor + (delta > 0 && removed <= 0 ? delta : 0);
+            input.setSelectionRange(newCursor, newCursor);
+        }
+        document.getElementById('homePhone').addEventListener('input', formatPhone);
+        document.getElementById('workPhone').addEventListener('input', formatPhone);
+        document.getElementById('mobilePhone').addEventListener('input', formatPhone);
+        document.getElementById('secMobilePhone').addEventListener('input', formatPhone);
+
+        document.getElementById('ssn').addEventListener('input', formatSSN);
+        document.getElementById('secSsn').addEventListener('input', formatSSN);
+
+        /* ─── Auto-fill members ─── */
+        document.getElementById('name').addEventListener('input', function() {
+            document.getElementById('member1').value = this.value;
+        });
+        document.getElementById('secName').addEventListener('input', function() {
+            document.getElementById('member2').value = this.value;
+        });
+
+        /* ─── Submit ─── */
+        function submitForm() {
+            const form = document.getElementById('customerForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const data = {};
+            form.querySelectorAll('input, textarea').forEach(el => {
+                if (el.id) data[el.id] = el.value;
+            });
+            console.log('Form Data:', JSON.stringify(data, null, 2));
+            alert('Enrollment submitted successfully.\n\nData logged to console.');
+        }
+
+        /* ─── Initialize ─── */
+        addDownpaymentRow(3);
+
+        /* ─── #sym:membresias ─── */
+        const membresias = {
+            anual: {
+                plantinum: [
+                    { name: 'studio',       year: 10, anualidad: 399,   closingCost: 899,   tradeValue: 9 },
+                    { name: 'junior suite', year: 30, anualidad: 599,   closingCost: 1499,  tradeValue: 16 },
+                    { name: '1 bedroom',    year: 50, anualidad: 999,   closingCost: 1499,  tradeValue: 24 },
+                    { name: '2 bedroom',    year: 99, anualidad: 1299,  closingCost: 1499,  tradeValue: 27 }
+                ],
+                platinumPlus: [
+                    { name: 'junior suite', year: 30, anualidad: 599,   closingCost: 1499,  tradeValue: 16 },
+                    { name: '1 bedroom',    year: 50, anualidad: 999,   closingCost: 1499,  tradeValue: 24 },
+                    { name: '2 bedroom',    year: 99, anualidad: 1299,  closingCost: 1499,  tradeValue: 27 }
+                ]
+            },
+            bienal: {
+                plantinum: [
+                    { name: 'junior suite', year: 30, anualidad: 599,   closingCost: 1499,  tradeValue: 16 },
+                    { name: '1 bedroom',    year: 50, anualidad: 999,   closingCost: 1499,  tradeValue: 24 },
+                    { name: '2 bedroom',    year: 99, anualidad: 1299,  closingCost: 1499,  tradeValue: 27 }
+                ]
+            }
+        };
+
+
+
+        const mensualidades = {
+            anual: {
+                dp50:[
+                    {months:12, interest: 0},
+                    {months:18, interest: 4.9},
+                    {months:24, interest: 4.9},
+                    {months:36, interest: 6.9},
+                    {months:48, interest: 8.9},
+                    {months:60, interest: 10.9},
+                    {months:72, interest: 10.9},
+                    {months:84, interest: 10.9},
+                ],
+                overdeal: [
+                    {months:12, interest: 0, over:0},
+                    {months:18, interest: 0, over:13950},
+                    {months:24, interest: 0, over:17950},
+                    {months:36, interest: 6.9, over:0},
+                    {months:48, interest: 8.9, over:0},
+                    {months:60, interest: 10.9, over:0},
+                    {months:72, interest: 10.9, over:0},
+                    {months:84, interest: 10.9, over:0},
+                ],
+                normal: [
+                    {months:60, interest: 17.5},
+                    {months:72, interest: 17.5},
+                    {months:84, interest: 17.5},
+                ]
+            },
+            bienal: {
+                dp50:[
+                    {months:12, interest: 2.9},
+                    {months:18, interest: 4.9},
+                    {months:24, interest: 4.9},
+                    {months:36, interest: 6.9},
+                    {months:48, interest: 8.9},
+                    {months:60, interest: 10.9},
+                    {months:72, interest: 10.9},
+                    {months:84, interest: 10.9},
+                ],
+                overdeal: [
+                    {months:12, interest: 0, over:0},
+                    {months:18, interest: 0, over:13950},
+                    {months:24, interest: 0, over:17950},
+                    {months:36, interest: 6.9, over:0},
+                    {months:48, interest: 8.9, over:0},
+                    {months:60, interest: 10.9, over:0},
+                    {months:72, interest: 10.9, over:0},
+                    {months:84, interest: 10.9, over:0},
+                ],
+                normal: [
+                    {months:60, interest: 17.5},
+                    {months:72, interest: 17.5},
+                    {months:84, interest: 17.5},
+                ]
+
+            }
+
+        }
+    </script>
+</body>
+</html>
